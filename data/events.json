@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-11-29T14:15:06.554666-05:00",
+  "generatedAt": "2026-11-30T19:05:14.358046-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-11-29",
-      "title": "Worship Service",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2026-11-30",
       "title": "SLB Meeting",
@@ -71,6 +65,12 @@
     {
       "date": "2026-12-13",
       "title": "Fellowship Lunch",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Sunday School Adults and Children",
       "description": "",
       "allDay": false
     }
