@@ -33,6 +33,7 @@ window.sermonData = function() {
                     const episodes = data.episodes || [];
                     this.sermons = episodes.map(sermon => ({
                         ...sermon,
+                        displayTitle: (sermon.title || '').split(' | The Sunday Sermon | ')[0].trim(),
                         displayDate: sermon.date ? this.formatSundayDate(sermon.date) : sermon.date
                     }));
 

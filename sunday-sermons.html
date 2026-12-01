@@ -22,7 +22,7 @@
     <link rel="icon" href="https://files.cpcnewhaven.org/web-assets/CPC - FAVICON - FALL 2024.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="./src/js/sunday-sermons.js?v=20261026-2"></script>
+    <script src="./src/js/sunday-sermons.js?v=20261130-1"></script>
     
     <style>
         .breadcrumbs {
@@ -148,40 +148,46 @@
                 <div class="search-container">
                     <i class="fas fa-search"></i>
                     <input 
-                        type="text" 
+                        type="search"
+                        aria-label="Search sermons"
                         x-model="searchQuery" 
-                        placeholder="Search sermons by title, speaker, or scripture..."
+                        placeholder="Search title, preacher, or scripture"
                         @input="filterSermons()"
                     >
                 </div>
                 
                 <div class="view-toggle">
                     <button 
+                        type="button"
+                        :aria-pressed="viewMode === 'card'"
                         @click="viewMode = 'card'" 
                         :class="viewMode === 'card' ? 'active' : ''"
                         class="view-toggle-btn"
                     >
-                        <i class="fas fa-th-large"></i> Card View
+                        <i class="fas fa-th-large"></i> Cards
                     </button>
                     <button 
+                        type="button"
+                        :aria-pressed="viewMode === 'list'"
                         @click="viewMode = 'list'" 
                         :class="viewMode === 'list' ? 'active' : ''"
                         class="view-toggle-btn"
                     >
-                        <i class="fas fa-list"></i> List View
+                        <i class="fas fa-list"></i> List
                     </button>
                 </div>
                 
                 <div class="sort-controls">
-                    <label>Sort by:</label>
-                    <select x-model="sortKey" @change="sortSermons()">
+                    <label for="sermon-sort">Sort by</label>
+                    <select id="sermon-sort" x-model="sortKey" @change="sortSermons()">
                         <option value="date">Date</option>
                         <option value="title">Title</option>
                         <option value="author">Speaker</option>
                         <option value="scripture">Scripture</option>
                     </select>
-                    <button @click="sortAsc = !sortAsc; sortSermons()" class="sort-direction">
-                        <i :class="sortAsc ? 'fas fa-sort-up' : 'fas fa-sort-down'"></i>
+                    <button type="button" @click="sortAsc = !sortAsc; sortSermons()" class="sort-direction">
+                        <i aria-hidden="true" :class="sortAsc ? 'fas fa-arrow-up' : 'fas fa-arrow-down'"></i>
+                        <span x-text="sortKey === 'date' ? (sortAsc ? 'Oldest' : 'Newest') : (sortAsc ? 'A–Z' : 'Z–A')"></span>
                     </button>
                 </div>
             </div>
@@ -189,7 +195,7 @@
             <!-- Sermon Filter Bar -->
             <div class="sermon-filter-bar">
                 <div class="filter-group">
-                    <label for="filter-preacher"><i class="fas fa-user"></i> Preacher:</label>
+                    <label for="filter-preacher"><i class="fas fa-user"></i> Preacher</label>
                     <select id="filter-preacher" x-model="selectedPreacher" @change="filterSermons()">
                         <option value="all">All Preachers</option>
                         <template x-for="p in availablePreachers" :key="p">
@@ -199,7 +205,7 @@
                 </div>
 
                 <div class="filter-group">
-                    <label for="filter-book"><i class="fas fa-book-open"></i> Scripture / Series:</label>
+                    <label for="filter-book"><i class="fas fa-book-open"></i> Scripture</label>
                     <select id="filter-book" x-model="selectedBook" @change="filterSermons()">
                         <option value="all">All Books</option>
                         <template x-for="b in availableBooks" :key="b">
@@ -209,7 +215,7 @@
                 </div>
 
                 <div class="filter-group">
-                    <label for="filter-year"><i class="fas fa-calendar-alt"></i> Year:</label>
+                    <label for="filter-year"><i class="fas fa-calendar-alt"></i> Year</label>
                     <select id="filter-year" x-model="selectedYear" @change="filterSermons()">
                         <option value="all">All Years</option>
                         <template x-for="y in availableYears" :key="y">
@@ -227,7 +233,7 @@
                     <i class="fas fa-times-circle"></i> Clear Filters
                 </button>
 
-                <div class="sermon-count-badge" x-show="loadingComplete">
+                <div class="sermon-count-badge" role="status" x-show="loadingComplete">
                     <span x-text="`${filteredSermons.length} ${filteredSermons.length === 1 ? 'sermon' : 'sermons'}`"></span>
                 </div>
             </div>
@@ -237,14 +243,16 @@
                 <template x-for="sermon in filteredSermons" :key="sermon.id">
                     <div class="sermon-card">
                         <div class="sermon-date" x-text="sermon.displayDate || sermon.date"></div>
-                        <h3 class="sermon-title" x-text="sermon.title"></h3>
-                        <div class="sermon-speaker" x-text="sermon.author"></div>
-                        <div class="sermon-scripture" x-text="sermon.scripture"></div>
+                        <h3 class="sermon-title" x-text="sermon.displayTitle"></h3>
+                        <div class="sermon-meta">
+                            <span class="sermon-speaker" x-show="sermon.author" x-text="sermon.author"></span>
+                            <span class="sermon-scripture" x-show="sermon.scripture" x-text="sermon.scripture"></span>
+                        </div>
                         <div class="sermon-card-actions">
                             <a :href="sermon.link" class="sermon-listen-btn" target="_blank" rel="noopener">
                                 <i class="fas fa-play"></i> Listen
                             </a>
-                            <button type="button" @click="shareSermon(sermon)" class="sermon-share-btn" :title="`Share ${sermon.title}`">
+                            <button type="button" @click="shareSermon(sermon)" class="sermon-share-btn" :title="`Share ${sermon.displayTitle}`">
                                 <i class="fas fa-share-alt"></i> Share
                             </button>
                         </div>
@@ -258,15 +266,17 @@
                     <div class="sermon-list-item">
                         <div class="sermon-list-info">
                             <div class="sermon-list-date" x-text="sermon.displayDate || sermon.date"></div>
-                            <h3 class="sermon-list-title" x-text="sermon.title"></h3>
-                            <div class="sermon-list-speaker" x-text="sermon.author"></div>
-                            <div class="sermon-list-scripture" x-text="sermon.scripture"></div>
+                            <h3 class="sermon-list-title" x-text="sermon.displayTitle"></h3>
+                            <div class="sermon-meta">
+                                <span class="sermon-list-speaker" x-show="sermon.author" x-text="sermon.author"></span>
+                                <span class="sermon-list-scripture" x-show="sermon.scripture" x-text="sermon.scripture"></span>
+                            </div>
                         </div>
                         <div class="sermon-card-actions">
                             <a :href="sermon.link" class="sermon-listen-btn" target="_blank" rel="noopener">
                                 <i class="fas fa-play"></i> Listen
                             </a>
-                            <button type="button" @click="shareSermon(sermon)" class="sermon-share-btn" :title="`Share ${sermon.title}`">
+                            <button type="button" @click="shareSermon(sermon)" class="sermon-share-btn" :title="`Share ${sermon.displayTitle}`">
                                 <i class="fas fa-share-alt"></i> Share
                             </button>
                         </div>
@@ -325,7 +335,7 @@
             transition: all 0.7s ease;
         }
         .liquid-glass-banner:hover {
-            transform: translateY(-4px);
+            border-color: #aac2df;
             box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 1);
             color: #005A9E;
         }
@@ -366,9 +376,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 10px 16px;
         }
 
         .sermon-filter-bar {
@@ -437,8 +447,8 @@
 
         .search-container {
             position: relative;
-            flex: 1;
-            max-width: 400px;
+            flex: 1 1 240px;
+            min-width: 0;
         }
 
         .search-container i {
@@ -460,7 +470,6 @@
         .view-toggle {
             display: flex;
             gap: 10px;
-            margin-left: 20px; /* Space between search and sort */
         }
 
         .view-toggle-btn {
@@ -517,7 +526,7 @@
 
         .sermon-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
             gap: 20px;
         }
 
@@ -532,7 +541,7 @@
             background: white;
             border-radius: 12px;
             padding: 15px 20px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border: 1px solid #dce4ee;
             margin-bottom: 10px;
             transition: transform 0.2s ease;
         }
@@ -574,13 +583,15 @@
         .sermon-card {
             background: white;
             border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #dce4ee;
             transition: transform 0.2s ease;
         }
 
         .sermon-card:hover {
-            transform: translateY(-4px);
+            border-color: #aac2df;
         }
 
         .sermon-date {
@@ -680,44 +691,101 @@
             font-size: 0.95rem;
         }
 
+        .sermon-archive-section button,
+        .sermon-archive-section .sermon-listen-btn {
+            width: auto;
+            min-width: 0;
+            height: auto;
+            min-height: 44px;
+            margin: 0;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .sermon-archive-section button:hover {
+            color: #144675 !important;
+            background: #eaf2fb;
+            border-color: #aac2df;
+        }
+
+        .sermon-archive-section .view-toggle-btn.active:hover {
+            color: white !important;
+            background: #005a9e;
+            border-color: #005a9e;
+        }
+
+        .sermon-title, .sermon-list-title {
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .sort-direction {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sermon-archive-section select {
+            min-height: 44px;
+            max-width: 100%;
+        }
+
+        .sermon-archive-section :is(button, a, select, input):focus-visible {
+            outline: 2px solid #0078d4;
+            outline-offset: 2px;
+        }
+
+        .sermon-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 12px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .sermon-meta > span {
+            margin: 0;
+        }
+
+        .sermon-card .sermon-card-actions {
+            margin-top: auto;
+        }
+
+        .sermon-list-item {
+            gap: 8px 18px;
+            flex-wrap: wrap;
+        }
+
+        .sermon-list-info {
+            flex: 1 1 240px;
+            min-width: 0;
+        }
+
         @media (max-width: 768px) {
-            .sermon-controls {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .sermon-filter-bar {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-
-            .filter-group {
-                justify-content: space-between;
-            }
-
-            .filter-group select {
-                flex: 1;
-                max-width: 65%;
-            }
-
-            .sermon-count-badge {
-                margin-left: 0;
-                text-align: right;
+            .sermon-archive-section {
+                padding: 24px 16px;
             }
 
             .search-container {
-                max-width: none;
+                flex-basis: 100%;
             }
 
-            .view-toggle {
-                flex-direction: column;
+            .sermon-filter-bar {
+                padding: 10px 12px;
+                margin-bottom: 18px;
                 gap: 8px;
-                margin-left: 0;
             }
 
-            .sermon-grid, .sermon-list {
-                grid-template-columns: 1fr;
+            .filter-group {
+                flex: 1 1 110px;
+                min-width: 0;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group select {
+                width: 100%;
             }
         }
     </style>
