@@ -187,7 +187,20 @@
     },
     "sundaySermons": {
         "title": "Sunday Sermons",
-        "episodes":                                         [
+        "episodes":                                                 [
+            {
+                "id": "26-11-29",
+                "title": "Thieves in the Heart | The Sunday Sermon | Acts 7:1-60 | Rev. Jerry Ornelas",
+                "author": "Rev. Jerry Ornelas",
+                "scripture": "Acts 7:1-60",
+                "date": "2026-11-29",
+                "apple_podcasts_url": "",
+                "spotify_url": "https://open.spotify.com/episode/45WwVZUnGGidietwOQgtQi?si=cIW5_J_TQcuxLILGPA864Q",
+                "youtube_url": "https://www.youtube.com/watch?v=tUJtiMOhQjI",
+                "link": "https://open.spotify.com/episode/45WwVZUnGGidietwOQgtQi?si=cIW5_J_TQcuxLILGPA864Q",
+                "podcast-thumbnail_url": "/assets/sermon-thumbnails/26-11-29-thieves-in-the-heart.png",
+                "audio_url": ""
+            },
             {
                 "id": "26-11-22",
                 "title": "Servant Leadership in the Church: Its Calling and Cost | The Sunday Sermon | Acts 6: 1-15 | Rev. Craig Luekens",
