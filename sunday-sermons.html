@@ -246,10 +246,19 @@
                 <template x-for="sermon in filteredSermons" :key="sermon.id">
                     <div class="sermon-card">
                         <div class="sermon-date" x-text="sermon.displayDate || sermon.date"></div>
-                        <h3 class="sermon-title" x-text="sermon.displayTitle"></h3>
-                        <div class="sermon-meta">
-                            <span class="sermon-speaker" x-show="sermon.author" x-text="sermon.author"></span>
-                            <span class="sermon-scripture" x-show="sermon.scripture" x-text="sermon.scripture"></span>
+                        <div class="sermon-card-content">
+                            <div class="sermon-card-info">
+                                <h3 class="sermon-title" x-text="sermon.displayTitle"></h3>
+                                <div class="sermon-meta">
+                                    <span class="sermon-speaker" x-show="sermon.author" x-text="sermon.author"></span>
+                                    <span class="sermon-scripture" x-show="sermon.scripture" x-text="sermon.scripture"></span>
+                                </div>
+                            </div>
+                            <template x-if="sermon['podcast-thumbnail_url']">
+                                <img class="sermon-thumbnail" :src="sermon['podcast-thumbnail_url']"
+                                    alt="" width="72" height="72" loading="lazy" decoding="async"
+                                    @error="$el.hidden = true">
+                            </template>
                         </div>
                         <div class="sermon-card-actions">
                             <a :href="sermon.link" class="sermon-listen-btn" target="_blank" rel="noopener">
@@ -748,6 +757,29 @@
 
         .sermon-meta > span {
             margin: 0;
+        }
+
+        .sermon-card-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .sermon-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sermon-thumbnail {
+            flex: none;
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .sermon-thumbnail[hidden] {
+            display: none;
         }
 
         .sermon-card .sermon-card-actions {
