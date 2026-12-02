@@ -153,6 +153,7 @@
                         <div class="episode-date"><span x-text="episode.date_added"></span><span x-show="episode.duration"> · <span x-text="episode.duration"></span></span></div>
                         <h3 class="episode-title" x-text="episode.title"></h3>
                         <div class="episode-guest" x-text="episode.guest"></div>
+                        <div x-show="episode.description" x-text="episode.description"></div>
                         <a :href="episode.link" class="episode-listen-btn" target="_blank">
                             <i class="fas fa-play"></i> Listen
                         </a>
@@ -169,6 +170,7 @@
                             <div class="episode-list-date"><span x-text="episode.date_added"></span><span x-show="episode.duration"> · <span x-text="episode.duration"></span></span></div>
                             <h3 class="episode-list-title" x-text="episode.title"></h3>
                             <div class="episode-list-guest" x-text="episode.guest"></div>
+                            <div x-show="episode.description" x-text="episode.description"></div>
                         </div>
                         <a :href="episode.link" class="episode-listen-btn" target="_blank">
                             <i class="fas fa-play"></i> Listen
