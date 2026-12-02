@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-11-30T19:05:14.358046-05:00",
+  "generatedAt": "2026-12-02T04:02:06.257272-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-11-30",
-      "title": "SLB Meeting",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2026-12-02",
       "title": "Pastor Jerry Drop-in Office Hours",
@@ -71,6 +65,12 @@
     {
       "date": "2026-12-13",
       "title": "Sunday School Adults and Children",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Worship Service",
       "description": "",
       "allDay": false
     }
