@@ -170,9 +170,32 @@
         title.textContent = event.title;
         eventInfo.append(title);
 
+        if (event.subtitle) {
+          const subtitle = document.createElement('p');
+          subtitle.textContent = event.subtitle;
+          eventInfo.append(subtitle);
+        }
+
+        if (event.startTime) {
+          const formatTime = value => new Intl.DateTimeFormat('en-US', {
+            hour: 'numeric', minute: '2-digit', timeZone: 'UTC'
+          }).format(new Date(`2000-01-01T${value}:00Z`));
+          const time = document.createElement('p');
+          time.textContent = event.endTime
+            ? `${formatTime(event.startTime)}–${formatTime(event.endTime)}`
+            : formatTime(event.startTime);
+          eventInfo.append(time);
+        }
+
         if (event.description) {
           const description = document.createElement('p');
           description.textContent = event.description;
+          if (event.signupUrl) {
+            const signup = document.createElement('a');
+            signup.href = event.signupUrl;
+            signup.textContent = 'Sign up to bring refreshments';
+            description.append(' ', signup);
+          }
           eventInfo.append(description);
         }
 
@@ -180,8 +203,8 @@
         const startStr = `${year}${pad(month)}${pad(day)}`;
         const nextDate = new Date(year, month - 1, day + 1);
         const nextStr = `${nextDate.getFullYear()}${pad(nextDate.getMonth() + 1)}${pad(nextDate.getDate())}`;
-        const dates = event.startTime && event.endTime
-          ? `${startStr}T${event.startTime.replace(':', '')}00/${startStr}T${event.endTime.replace(':', '')}00`
+        const dates = event.startTime
+          ? `${startStr}T${event.startTime.replace(':', '')}00/${startStr}T${(event.endTime || event.startTime).replace(':', '')}00`
           : `${startStr}/${nextStr}`;
         const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${dates}&ctz=America%2FNew_York&details=${encodeURIComponent(event.description || '')}&location=${encodeURIComponent('135 Whitney Ave, New Haven, CT 06510')}`;
 
@@ -231,11 +254,23 @@
             .map(item => {
               const text = document.createElement('div');
               text.innerHTML = item.description.replace(/<br\s*\/?>/gi, ' ');
-              return { date: item.eventDate, title: item.title.split(' | ')[0], description: text.textContent, startTime: item.startTime, endTime: item.endTime };
+              const signup = text.querySelector('a.highlight-cta[href^="https://"]');
+              if (signup) signup.replaceWith(signup.textContent);
+              const [title, subtitle] = item.title.split(' | ');
+              return {
+                date: item.eventDate,
+                title: item.type === 'volunteer' ? item.title : title,
+                subtitle: item.calendarTitle === 'Lessons and Carols' ? subtitle : '',
+                calendarTitle: item.calendarTitle,
+                description: text.textContent,
+                signupUrl: signup?.href,
+                startTime: item.startTime,
+                endTime: item.endTime
+              };
             });
           const combined = new Map();
           [...(data.events || []), ...newsletterEvents].forEach(event => {
-            combined.set(`${event.date}|${event.title.toLowerCase().trim()}`, event);
+            combined.set(`${event.date}|${(event.calendarTitle || event.title).toLowerCase().trim()}`, event);
           });
           const today = new Date();
           today.setHours(0, 0, 0, 0);
@@ -492,6 +527,7 @@
       <div class="schedule-grid">
         <div class="schedule-card">
           <h3>Regular Sunday Gatherings</h3>
+          <p>Worship Service only at 10:30am on Dec. 20, Dec. 27, Jan. 3, and Jan. 10.</p>
           <div class="schedule-times">
             <div class="time-item"><span class="time">8:30am</span><span class="activity">Prayer in the Parlor</span></div>
             <div class="time-item"><span class="time">9:30am</span><span class="activity">Children’s Sunday School &amp; Adult Sunday Studies — <a href="sunday-studies/deeper-into-acts.html">Deeper into Acts</a></span></div>
@@ -527,7 +563,11 @@
           <h3 style="text-align:left; margin:40px 0 20px 0; color:#333;">Ongoing Events</h3>
           <div class="ongoing-item">
             <div class="ongoing-title">Pastor Drop-in Office Hours</div>
-            <div class="ongoing-details">Craig: Fridays 7:30–10:30am &bull; Jerry: Wednesdays Noon–3:00pm (or by appointment: <a href="mailto:craig.luekens@cpcnewhaven.org">craig.luekens@cpcnewhaven.org</a>, <a href="mailto:jerry.ornelas@cpcnewhaven.org">jerry.ornelas@cpcnewhaven.org</a>).</div>
+            <div class="ongoing-details"><ul><li>Craig: Fridays 7:30–10:30am (except 12/18, 12/25, 1/1, 1/8, 1/15)</li><li>Jerry: Wednesdays Noon–3:00pm (except 12/16, 12/23, 12/30, 1/6, 1/13)</li></ul><p><em>Other hours available upon request.</em> Drop in for a casual time of discussion, Q&amp;A, prayer, coffee, tea, really whatever you want to make it! If you have a more private or formal need, you’re always welcome to set up a separate time with Pastor Craig (<a href="mailto:craig.luekens@cpcnewhaven.org">craig.luekens@cpcnewhaven.org</a>) or Pastor Jerry (<a href="mailto:jerry.ornelas@cpcnewhaven.org">jerry.ornelas@cpcnewhaven.org</a>) but this is meant to be a space where anyone can drop in.</p></div>
+          </div>
+          <div class="ongoing-item">
+            <div class="ongoing-title">Life Groups and Discipleship Groups</div>
+            <div class="ongoing-details">Life Groups and Discipleship Groups are our way of doing “church in the small” where we meet throughout Greater New Haven to be engaged in prayer, teaching, fellowship and care. For information on which Life Group may be a good fit, contact Alexis, <a href="mailto:admin@cpcnewhaven.org">admin@cpcnewhaven.org</a>.</div>
           </div>
           <div class="ongoing-item">
             <div class="ongoing-title">Women's Discipleship Group</div>
@@ -1061,5 +1101,5 @@
     </div>
   </section>
 
-  <script src="./src/js/highlights.js?v=20261120-1"></script>
+  <script src="./src/js/highlights.js?v=20261204-1"></script>
   <script defer src="./src/js/back-home-button.js"></script>
