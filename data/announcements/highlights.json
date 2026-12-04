@@ -1,28 +1,6 @@
 {
   "announcements": [
     {
-      "id": "2026-099",
-      "title": "Sunday School and Fellowship Lunch",
-      "description": "<p>Sunday School and Fellowship Lunch return on December 6 and 13.</p><p>Worship Service only on Dec. 20, 27, Jan. 3, 10</p>",
-      "dateEntered": "2026-12-04",
-      "active": true,
-      "type": "announcement",
-      "category": "announcement",
-      "tag": "Sunday",
-      "expiresAt": "2026-12-13"
-    },
-    {
-      "id": "2026-098",
-      "title": "Christmas Offering",
-      "description": "<p>Please consider giving above your regular church support to CPC's Special Christmas Offering. You may designate your gift to the funds listed below.</p><p>CPC Missions: To the work of mission trips, local missions, and a possible trip to Ethiopia. We will hear more about living missionally during our Missional Month in January.</p><p>Mission Anabaino: To the Church Planting network and collaborative founded by CPC, which supports local and global church plants and their pastors.</p><p>General Fund: To the overall ministry of CPC, which will be distributed according to the wisdom of the Session.</p><h3>Ways to Give</h3><p>Check: Write your designation in the memo (see above options) and give at any time via the Sunday collections throughout December or by mail (Christ Presbyterian Church, <a href=\"https://www.google.com/maps/search/135+Whitney+Ave.,+New+Haven,+CT+06510?entry=gmail&amp;source=g\">135 Whitney Ave., New Haven, CT 06510</a>).</p><p>Online: Visit <a href=\"http://cpcnewhaven.org/give\">cpcnewhaven.org/give</a>.</p><p>Text-to-Give: Text GIVE to 860-467-0010 and follow the prompts to accept texts, set up mobile giving, and designate funds. You may save a card or bank information for future giving. If this is your first time texting us, after you are prompted to opt-in, you will need to text GIVE again to initiate the giving process.</p><p>Non-Cash Gifts: CPC friends and members may utilize the PCA Foundation to assist with processing non-cash gifts (stocks, bonds, mutual funds, and real estate) to support the work of the church. Simply call (800-700-3221), email (<a href=\"mailto:pcaf@pcanet.org\">pcaf@pcanet.org</a>), or visit their website (<a href=\"http://pcafoundation.com/\">pcafoundation.com</a>). They’ve helped process more than $150M in gifts to advance God’s kingdom.</p>",
-      "dateEntered": "2026-12-04",
-      "active": true,
-      "type": "announcement",
-      "category": "announcement",
-      "tag": "Christmas",
-      "expiresAt": "2026-12-31"
-    },
-    {
       "id": "2026-096",
       "title": "Sunday School, Fellowship Lunch, and Holiday Worship Schedule",
       "description": "Sunday School and Fellowship Lunch return on December 6 and 13. Worship Service only at 10:30am on Dec. 20, Dec. 27, Jan. 3, and Jan. 10.",
@@ -140,7 +118,7 @@
     {
       "id": "2026-093",
       "title": "CPC Christmas Service | A Light in the Darkness: The Christmas Story of Hope | Saturday, December 12 @ 5pm",
-      "description": "<p>Join us for a lessons-and-carols style service with joyful congregational carols, a Christmas choir, and Christmas story reading for children. Stay afterward for snacks and a take-home craft for all children (and adults too!). Kids are encouraged to wear Christmas attire/pajamas. Please invite neighbors and friends as well, all are welcome!  We would love your help providing food and refreshments to enjoy after the service. If you are interested in bringing something you’d love to share, sign up <a href=\"https://us.list-manage.com/kg0iN30wkZP?e=9da175cc40&amp;c2id=6df9b900f2d1d0ec64fac5dfc299411c\">here</a> to fill your slot.</p>",
+      "description": "<p>Join us for a lessons-and-carols style service with joyful congregational carols, a Christmas choir, and Christmas story reading for children. Stay afterward for snacks and a take-home craft for all children (and adults too!). Kids are encouraged to wear Christmas attire/pajamas. Please invite neighbors and friends as well, all are welcome!  We would love your help providing food and refreshments to enjoy after the service. If you are interested in bringing something you’d love to share, <a class=\"highlight-cta\" href=\"https://us.list-manage.com/kg0iN30wkZP?e=9da175cc40&amp;c2id=6df9b900f2d1d0ec64fac5dfc299411c\">sign up here</a> to fill your slot.</p>",
       "dateEntered": "2026-12-04",
       "active": true,
       "type": "event",
