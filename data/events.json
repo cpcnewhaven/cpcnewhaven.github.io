@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-12-04T14:43:34.054133-05:00",
+  "generatedAt": "2026-12-05T14:15:45.772828-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-12-04",
-      "title": "Pastor Craig Drop-in Office Hours",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2026-12-05",
       "title": "Fall Work Day",
@@ -70,6 +64,12 @@
     },
     {
       "date": "2026-12-20",
+      "title": "Worship Service",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2026-12-27",
       "title": "Worship Service",
       "description": "",
       "allDay": false
