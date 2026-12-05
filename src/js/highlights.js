@@ -25,7 +25,7 @@ class HighlightsManager {
 
     async loadHighlights() {
         // Add version parameter for cache-busting (update this when highlights.json changes)
-        const cacheBuster = `?v=20261204-1`;
+        const cacheBuster = `?v=20261205-1`;
         const response = await fetch(this.dataUrl + cacheBuster, { cache: 'no-cache' });
 
         if (!response.ok) {
@@ -51,6 +51,28 @@ class HighlightsManager {
 
         // Handle General Section
         this.container.innerHTML = '';
+        if (!sortedAnnouncements.length) {
+            this.displayNoContent();
+            return;
+        }
+
+        if (this.container.dataset.layout === 'updates') {
+            const lead = sortedAnnouncements.find(item => item.homepageFeatured);
+            if (lead) {
+                const feature = this.createAnnouncementElement(lead, true);
+                feature.classList.add('highlight-lead');
+                this.container.appendChild(feature);
+            }
+
+            const updates = document.createElement('div');
+            updates.className = 'highlights-update-list';
+            sortedAnnouncements.filter(item => item !== lead).forEach(item => {
+                updates.appendChild(this.createAnnouncementElement(item, true));
+            });
+            if (updates.childElementCount) this.container.appendChild(updates);
+            return;
+        }
+
         const posters = sortedAnnouncements.filter(item => item.featuredImage);
         const notices = sortedAnnouncements.filter(item => !item.featuredImage);
         [posters, notices].forEach((items, index) => {
@@ -61,10 +83,6 @@ class HighlightsManager {
             this.container.appendChild(group);
         });
 
-        // Add no content message if no announcements
-        if (sortedAnnouncements.length === 0) {
-            this.displayNoContent();
-        }
     }
 
     filterActiveAnnouncements(announcements) {
@@ -252,15 +270,10 @@ class HighlightsManager {
         });
     }
 
-    createAnnouncementElement(announcement) {
+    createAnnouncementElement(announcement, isHomepage = false) {
         const element = document.createElement('article');
-        element.className = `highlight-card ${announcement.featuredImage ? 'has-poster' : 'text-notice'} ${announcement.type || 'announcement'}`;
-
-        // Add featured image if available
-        if (announcement.featuredImage) {
-            const imageContainer = this.createImageContainer(announcement.featuredImage, announcement.imageDisplayType, announcement.imageAlt);
-            element.appendChild(imageContainer);
-        }
+        element.className = `highlight-card ${announcement.featuredImage ? 'has-poster' : 'text-notice'}`;
+        if (!isHomepage) element.classList.add(announcement.type || 'announcement');
 
         // Create content container
         const contentContainer = document.createElement('div');
@@ -268,27 +281,55 @@ class HighlightsManager {
 
         const label = document.createElement('p');
         label.className = 'highlight-label';
-        const labels = { worship: 'Worship', membership: 'Membership', mercy: 'Serving', ongoing: 'Church life', event: 'Gathering' };
+        const labels = { worship: 'Worship', membership: 'Membership', mercy: 'Serving', ongoing: 'Church life', event: 'Gathering', giving: 'Giving' };
         label.textContent = labels[announcement.category] || 'Announcement';
         const date = announcement.eventDate || announcement.expiresAt;
         if (date) {
             const [year, month, day] = date.split('-').map(Number);
             const displayDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
                 .format(new Date(year, month - 1, day));
-            label.textContent += ` · ${announcement.eventDate ? '' : 'Through '}${displayDate}`;
+            const prefix = isHomepage && announcement.homepageDatePrefix
+                ? announcement.homepageDatePrefix
+                : announcement.eventDate ? '' : 'Through';
+            label.textContent += ` · ${prefix ? prefix + ' ' : ''}${displayDate}`;
+            if (isHomepage && announcement.eventDate && announcement.startTime) {
+                const formatTime = time => {
+                    const [hour, minute] = time.split(':').map(Number);
+                    return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' })
+                        .format(new Date(year, month - 1, day, hour, minute));
+                };
+                label.textContent += ` · ${formatTime(announcement.startTime)}`;
+                if (announcement.endTime) label.textContent += `–${formatTime(announcement.endTime)}`;
+            }
         }
         contentContainer.appendChild(label);
 
         // Add title
         const title = document.createElement('h3');
         title.className = 'highlight-title';
-        title.textContent = announcement.title;
+        title.textContent = (isHomepage && announcement.homepageTitle) || announcement.title;
         contentContainer.appendChild(title);
 
         // Add description
         const description = document.createElement('div');
         description.className = 'highlight-description';
-        description.innerHTML = announcement.description;
+        contentContainer.appendChild(description);
+
+        if (isHomepage && announcement.homepageSummary) {
+            const summary = document.createElement('p');
+            summary.className = 'highlight-summary';
+            summary.textContent = announcement.homepageSummary;
+            const details = document.createElement('details');
+            const toggle = document.createElement('summary');
+            toggle.textContent = announcement.homepageDetailsLabel || 'Read more';
+            const fullDescription = document.createElement('div');
+            fullDescription.className = 'highlight-details';
+            fullDescription.innerHTML = announcement.description;
+            details.append(toggle, fullDescription);
+            description.replaceChildren(summary, details);
+        } else {
+            description.innerHTML = announcement.description;
+        }
 
         // If this is an event with a date, add an "Add to Calendar" link
         if (announcement.type === 'event' || announcement.category === 'event' || announcement.eventDate) {
@@ -301,9 +342,12 @@ class HighlightsManager {
             }
         }
 
-        contentContainer.appendChild(description);
-
         element.appendChild(contentContainer);
+        if (announcement.featuredImage) {
+            const imageContainer = this.createImageContainer(announcement.featuredImage, announcement.imageDisplayType, announcement.imageAlt);
+            if (isHomepage) element.appendChild(imageContainer);
+            else element.prepend(imageContainer);
+        }
         return element;
     }
 
