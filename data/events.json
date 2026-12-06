@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-12-05T14:15:45.772828-05:00",
+  "generatedAt": "2026-12-06T14:17:05.392167-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-12-05",
-      "title": "Fall Work Day",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2026-12-06",
       "title": "Fellowship Lunch",
@@ -70,6 +64,12 @@
     },
     {
       "date": "2026-12-27",
+      "title": "Worship Service",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2027-01-03",
       "title": "Worship Service",
       "description": "",
       "allDay": false
