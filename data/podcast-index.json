@@ -187,7 +187,20 @@
     },
     "sundaySermons": {
         "title": "Sunday Sermons",
-        "episodes":                                                 [
+        "episodes":                                                         [
+            {
+                "id": "26-12-06",
+                "title": "Is This Success? The Word and the Spirit Going Forth | The Sunday Sermon | Acts 7: 54-8:25 | Rev. Craig Luekens",
+                "author": "Rev. Craig Luekens",
+                "scripture": "Acts 7: 54-8:25",
+                "date": "2026-12-06",
+                "apple_podcasts_url": "",
+                "spotify_url": "https://open.spotify.com/episode/6rXij0rJqnRuZDiPXADYAq?si=YuH-YjcdS4yaIQZXyB_ecw",
+                "youtube_url": "https://www.youtube.com/watch?v=6vmsgc3kY1c",
+                "link": "https://open.spotify.com/episode/6rXij0rJqnRuZDiPXADYAq?si=YuH-YjcdS4yaIQZXyB_ecw",
+                "podcast-thumbnail_url": "https://s3-us-west-2.amazonaws.com/anchor-generated-image-bank/staging/podcast_uploaded_episode400/12709107/12709107-1796592103717-5c20865340e2d.jpg",
+                "audio_url": ""
+            },
             {
                 "id": "26-11-29",
                 "title": "Thieves in the Heart | The Sunday Sermon | Acts 7:1-60 | Rev. Jerry Ornelas",
