@@ -1,25 +1,7 @@
 {
-  "generatedAt": "2026-12-06T14:17:05.392167-05:00",
+  "generatedAt": "2026-12-07T20:30:34.733347-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-12-06",
-      "title": "Fellowship Lunch",
-      "description": "",
-      "allDay": false
-    },
-    {
-      "date": "2026-12-06",
-      "title": "Sunday School Adults and Children",
-      "description": "",
-      "allDay": false
-    },
-    {
-      "date": "2026-12-06",
-      "title": "Worship Service",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2026-12-09",
       "title": "Pastor Jerry Drop-in Office Hours",
@@ -70,6 +52,24 @@
     },
     {
       "date": "2027-01-03",
+      "title": "Worship Service",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2027-01-09",
+      "title": "Decor Take-Down",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2027-01-09",
+      "title": "Men's Brunch",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2027-01-10",
       "title": "Worship Service",
       "description": "",
       "allDay": false
