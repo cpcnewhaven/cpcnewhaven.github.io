@@ -136,7 +136,10 @@
       "eventDate": "2026-12-12",
       "expiresAt": "2026-12-12",
       "startTime": "17:00",
-      "calendarTitle": "Lessons and Carols"
+      "calendarTitle": "Lessons and Carols",
+      "featuredImage": "assets/announcements/2026/christmas-service-december-12.jpg",
+      "imageDisplayType": "poster",
+      "imageAlt": "Christmas Service at CPC, Saturday, December 12 at 5pm. Lessons & Carols, Kids Activities, and Christmas Cookies."
     },
     {
       "id": "2026-094",
