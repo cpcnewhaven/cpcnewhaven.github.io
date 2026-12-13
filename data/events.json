@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-12-11T23:13:02.283847-05:00",
+  "generatedAt": "2026-12-12T21:57:05.114743-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-12-11",
-      "title": "Pastor Craig Drop-in Office Hours",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2026-12-12",
       "title": "Lessons and Carols",
@@ -71,6 +65,12 @@
     {
       "date": "2027-01-11",
       "title": "SLB Meeting",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2027-01-12",
+      "title": "Shepherd Meeting",
       "description": "",
       "allDay": false
     }
