@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="preload" as="image"
-    href="https://storage.googleapis.com/cpc-public-website/web-assets/heros/2026%20-%20December%20Hero/cpc-hero-blank%20xmas%20bg1.jpg"
+    href="assets/hero/2026-december/cpc-hero-christmas-choir.webp"
     fetchpriority="high" />
   <link rel="stylesheet" href="./src/css/global-body.css?v=20261115-community-dropdown-1" />
 
@@ -125,6 +125,9 @@
 
   <div x-data="{ 
     images: [
+        'assets/hero/2026-december/cpc-hero-christmas-choir.webp',
+        'assets/hero/2026-december/cpc-hero-christmas-volunteer-group.webp',
+        'assets/hero/2026-december/cpc-hero-christmas-volunteers.webp',
         'https://storage.googleapis.com/cpc-public-website/web-assets/heros/2026%20-%20December%20Hero/cpc-hero-blank%20xmas%20bg1.jpg',
         'https://storage.googleapis.com/cpc-public-website/web-assets/heros/2026%20-%20December%20Hero/cpc-hero-bapts.jpg',
         'https://storage.googleapis.com/cpc-public-website/web-assets/heros/2026%20-%20December%20Hero/cpc-hero-lamp.jpg',
@@ -142,9 +145,9 @@
 
     setInterval(() => { currentIndex = (currentIndex + 1) % images.length }, 5000);
   })()
-" class="splash-hero--home" style="background-image: url('https://storage.googleapis.com/cpc-public-website/web-assets/heros/2026%20-%20December%20Hero/cpc-hero-blank%20xmas%20bg1.jpg');">
+" class="splash-hero--home" style="background-image: url('assets/hero/2026-december/cpc-hero-christmas-choir.webp');">
   <template x-for="(image, index) in images" :key="image">
-    <div class="hero-background" :class="{ 'hero-background--christmas': index === 0 || index === 4 }" x-show="index === currentIndex" x-transition:enter="hero-fade-enter" x-transition:enter-start="hero-fade-enter-start" x-transition:enter-end="hero-fade-enter-end" x-transition:leave="hero-fade-leave" x-transition:leave-start="hero-fade-leave-start" x-transition:leave-end="hero-fade-leave-end" :style="'background-image: url(' + image + ')'" aria-hidden="true"></div>
+    <div class="hero-background" :class="{ 'hero-background--christmas': image.includes('cpc-hero-blank%20xmas%20bg') }" x-show="index === currentIndex" x-transition:enter="hero-fade-enter" x-transition:enter-start="hero-fade-enter-start" x-transition:enter-end="hero-fade-enter-end" x-transition:leave="hero-fade-leave" x-transition:leave-start="hero-fade-leave-start" x-transition:leave-end="hero-fade-leave-end" :style="'background-image: url(' + image + ')'" aria-hidden="true"></div>
   </template>
   <div class="hero-content">
       <img class="hero-logo-img" src="assets/web-assets/cpcLOGO.png" alt="CPC Logo" decoding="async"
