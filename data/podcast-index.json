@@ -187,7 +187,20 @@
     },
     "sundaySermons": {
         "title": "Sunday Sermons",
-        "episodes":                                                                 [
+        "episodes":                                                                         [
+            {
+                "id": "26-12-20",
+                "title": "Like Scales From Our Eyes | The Sunday Sermon | Acts 9: 1-22 | Rev. Craig Luekens",
+                "author": "Rev. Craig Luekens",
+                "scripture": "Acts 9: 1-22",
+                "date": "2026-12-20",
+                "apple_podcasts_url": "",
+                "spotify_url": "https://open.spotify.com/episode/4n5uA06vzEPWe3KdnF8nPB?si=Nkqz8KD-TwybypNq35ZR9A",
+                "youtube_url": "https://www.youtube.com/watch?v=ivR9PgPDppw",
+                "link": "https://open.spotify.com/episode/4n5uA06vzEPWe3KdnF8nPB?si=Nkqz8KD-TwybypNq35ZR9A",
+                "podcast-thumbnail_url": "https://s3-us-west-2.amazonaws.com/anchor-generated-image-bank/staging/podcast_uploaded_episode400/12709107/12709107-1797894518452-2f6d4aef7d3fb8.jpg",
+                "audio_url": ""
+            },
             {
                 "id": "26-12-13",
                 "title": "The Ethiopian Eunuch and God's Unstoppable, Gracious Mission | The Sunday Sermon | Acts 8: 26-40 | Rev. Craig Luekens",
