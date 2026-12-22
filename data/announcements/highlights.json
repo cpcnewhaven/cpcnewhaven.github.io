@@ -1,6 +1,32 @@
 {
   "announcements": [
     {
+      "id": "2026-098",
+      "title": "Winter Work Day (9am) then Men’s Brunch (11am) | Saturday, January 9",
+      "description": "Join together with your brothers and sisters in Christ to care for our facilities and grounds. Please help us put away and store our Christmas decorations. If you missed the setup, this is a perfect opportunity to fellowship and wrap up the holiday season together until next Christmas. All are welcome. Men, you are invited to stick around longer and enjoy a time of brunch, fellowship, and prayer starting around 11am.",
+      "eventDate": "2027-01-09",
+      "startTime": "09:00",
+      "calendarTitle": "Decor Take-Down",
+      "tag": "Fellowship",
+      "dateEntered": "2026-12-22",
+      "active": true,
+      "type": "event",
+      "category": "event",
+      "expiresAt": "2027-01-09"
+    },
+    {
+      "id": "2026-099",
+      "title": "Women’s Service Project | Saturday, January 30",
+      "description": "Women of CPC, please save this date: January 30 for our annual Women’s Service Project. We will be packaging cookies and writing notes to send to our covenant children college students, and we will be making a meal for the Varick Warming Center. Please plan to come for a great time of fellowship as we serve our church and our community!",
+      "eventDate": "2027-01-30",
+      "tag": "Service",
+      "dateEntered": "2026-12-22",
+      "active": true,
+      "type": "event",
+      "category": "event",
+      "expiresAt": "2027-01-30"
+    },
+    {
       "id": "2026-096",
       "homepageFeatured": true,
       "homepageTitle": "Holiday worship schedule",
