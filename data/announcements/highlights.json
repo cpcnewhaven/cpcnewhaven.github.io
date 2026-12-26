@@ -2,7 +2,7 @@
   "announcements": [
     {
       "id": "2026-098",
-      "title": "Winter Work Day (9am) then Men’s Brunch (11am) | Saturday, January 9",
+      "title": "Decor Take Down (9am) then Men’s Brunch (11am) | Saturday, January 9",
       "description": "Join together with your brothers and sisters in Christ to care for our facilities and grounds. Please help us put away and store our Christmas decorations. If you missed the setup, this is a perfect opportunity to fellowship and wrap up the holiday season together until next Christmas. All are welcome. Men, you are invited to stick around longer and enjoy a time of brunch, fellowship, and prayer starting around 11am.",
       "eventDate": "2027-01-09",
       "startTime": "09:00",
@@ -27,17 +27,53 @@
       "expiresAt": "2027-01-30"
     },
     {
+      "id": "2026-100",
+      "title": "Mom’s Discipleship Group | Wednesday, January 13 at 9:30am | Fellowship Hall",
+      "description": "Please join us! Children are welcome to play near us while we meet. Future dates: 2/10, 3/10, 4/14, 5/12 &amp; 6/9. Please inquire with any young mom, or <a href=\"mailto:mhbogue@me.com\">Meg Bogue</a> or <a href=\"mailto:kristin.jensen358@gmail.com\">Kristin Jensen</a> with questions.",
+      "eventDate": "2027-01-13",
+      "startTime": "09:30",
+      "calendarTitle": "Mom’s Discipleship Group",
+      "tag": "groups",
+      "dateEntered": "2026-12-25",
+      "active": true,
+      "type": "event",
+      "category": "event",
+      "expiresAt": "2027-01-13"
+    },
+    {
+      "id": "2026-101",
+      "title": "Save the Date: Women’s Overnight Retreat | April 16-17",
+      "description": "There will be a Women’s overnight retreat, held at Camp Wightman April 16-17. Further details will follow.",
+      "tag": "Women",
+      "dateEntered": "2026-12-25",
+      "active": true,
+      "type": "upcoming",
+      "category": "announcement",
+      "expiresAt": "2027-04-17"
+    },
+    {
+      "id": "2026-102",
+      "title": "Directory of Members and Regular Attenders",
+      "description": "Copies of the Directory of Members and Regular Attenders are available in the foyer.",
+      "tag": "church life",
+      "dateEntered": "2026-12-25",
+      "active": true,
+      "type": "ongoing",
+      "category": "ongoing",
+      "expiresAt": "2027-01-31"
+    },
+    {
       "id": "2026-096",
       "homepageFeatured": true,
       "homepageTitle": "Holiday worship schedule",
-      "title": "Sunday School, Fellowship Lunch, and Holiday Worship Schedule",
-      "description": "Sunday School and Fellowship Lunch return on December 6 and 13. Worship Service only at 10:30am on Dec. 20, Dec. 27, Jan. 3, and Jan. 10.",
+      "title": "Holiday Worship Schedule | Sunday School Returns January 17",
+      "description": "Worship Service only at 10:30am on Dec. 27, Jan. 3, and Jan. 10. Sunday School and Fellowship Lunch return on January 17.",
       "dateEntered": "2026-12-04",
       "active": true,
       "type": "announcement",
       "category": "worship",
       "tag": "Sunday",
-      "expiresAt": "2027-01-10"
+      "expiresAt": "2027-01-17"
     },
     {
       "id": "2026-097",
