@@ -3,6 +3,19 @@
   "description": "Weekly sermons from our Sunday worship services",
   "episodes": [
     {
+      "id": "26-12-27",
+      "title": "Looking Through Resurrection Lenses | The Sunday Sermon | Acts 9: 23-43 | Rev. Jerry Ornelas",
+      "author": "Rev. Jerry Ornelas",
+      "scripture": "Acts 9: 23-43",
+      "date": "2026-12-27",
+      "apple_podcasts_url": "",
+      "spotify_url": "https://open.spotify.com/episode/7eb2wQhEguztgVFqwVKEes?si=SSzPUtJyQx2qAyenfar90Q",
+      "youtube_url": "https://www.youtube.com/watch?v=sRYJBag5cME",
+      "link": "https://open.spotify.com/episode/7eb2wQhEguztgVFqwVKEes?si=SSzPUtJyQx2qAyenfar90Q",
+      "podcast-thumbnail_url": "https://s3-us-west-2.amazonaws.com/anchor-generated-image-bank/staging/podcast_uploaded_episode400/12709107/12709107-1798469838230-4567489b81f85.jpg",
+      "audio_url": ""
+    },
+    {
       "id": "26-12-20",
       "title": "Like Scales From Our Eyes | The Sunday Sermon | Acts 9: 1-22 | Rev. Craig Luekens",
       "author": "Rev. Craig Luekens",
