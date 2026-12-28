@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-12-27T12:23:33.737121-05:00",
+  "generatedAt": "2026-12-28T16:30:36.368733-05:00",
   "source": "CPC Google Calendar",
   "events": [
-    {
-      "date": "2026-12-27",
-      "title": "Worship Service",
-      "description": "",
-      "allDay": false
-    },
     {
       "date": "2027-01-03",
       "title": "Worship Service",
@@ -71,6 +65,12 @@
     {
       "date": "2027-01-20",
       "title": "Pastor Jerry Drop-in Office Hours",
+      "description": "",
+      "allDay": false
+    },
+    {
+      "date": "2027-01-22",
+      "title": "Pastor Craig Drop-in Office Hours",
       "description": "",
       "allDay": false
     }
